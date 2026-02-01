@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title %>
+    </title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- GLightbox CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- Top Bar -->
+    <div class="bg-darker text-white py-2 d-none d-md-block top-bar border-bottom border-secondary border-opacity-25">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex gap-4 small fw-medium">
+                <span><i class="fas fa-phone-alt me-2 text-warning"></i>+90 535 965 24 25</span>
+                <span><i class="fas fa-map-marker-alt me-2 text-warning"></i>İstanbul / Türkiye</span>
+            </div>
+            <div class="d-flex gap-3">
+                <a href="https://www.instagram.com/efcnakks_?igsh=MXBkemthaW9iaGZ6Nw==" target="_blank"
+                    class="text-white opacity-75 hover-opacity-100 transition"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/905359652425" target="_blank"
+                    class="text-white opacity-75 hover-opacity-100 transition"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <div class="icon-box p-2 rounded-3 me-2 shadow-sm d-flex align-items-center justify-content-center text-white"
+                    style="width: 45px; height: 45px;">
+                    <i class="fas fa-layer-group fa-lg"></i>
+                </div>
+                <div class="lh-1">
+                    <h4 class="mb-0 fw-black text-primary-gradient ls-tight">İSMET AKKUŞ</h4>
+                    <span class="small text-muted fw-bold ls-2" style="font-size: 0.7rem;">ÇATI & İZOLASYON</span>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="fas fa-bars fa-lg text-primary"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Anasayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Hizmetler</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Hakkımızda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projeler</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <a href="https://wa.me/905359652425" class="btn btn-warning rounded-pill px-4 fw-bold">
+                            <i class="fas fa-paper-plane me-2"></i>Teklif Al
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section text-white"
+        style="background-image: url('https://images.unsplash.com/photo-1622533051034-75df42898953?auto=format&fit=crop&q=80&w=1600');">
+        <div class="container relative z-2">
+            <div class="row pt-5">
+                <div class="col-lg-8" data-aos="fade-up" data-aos-duration="1000">
+                    <div class="d-inline-block mb-4">
+                        <div
+                            class="d-flex align-items-center bg-white bg-opacity-10 backdrop-blur rounded-pill px-4 py-2 border border-white border-opacity-25">
+                            <span class="text-warning me-2"><i class="fas fa-star"></i></span>
+                            <span class="fw-bold small ls-1">GARANTİLİ İŞÇİLİK & MALZEME</span>
+                        </div>
+                    </div>
+                    <h1 class="display-3 fw-black mb-4 ls-tight">
+                        Evinizi Geleceğe <br>
+                        <span class="text-gradient">Güvenle Taşıyoruz.</span>
+                    </h1>
+                    <p class="lead mb-5 text-white opacity-75 fw-light" style="max-width: 600px; font-size: 1.25rem;">
+                        Modern çatı sistemleri, profesyonel yalıtım ve estetik çözümlerle yapınıza değer katıyoruz.
+                        Türkiye'nin her yerine uzman hizmet.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#projects" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold">
+                            Projelerimiz
+                        </a>
+                        <a href="https://wa.me/905359652425"
+                            class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold backdrop-blur">
+                            <i class="fab fa-whatsapp me-2"></i>Whatsapp
+                        </a>
+                    </div>
+
+                    <div class="row mt-5 pt-4 border-top border-white border-opacity-10">
+                        <div class="col-auto me-4">
+                            <h3 class="fw-bold mb-0 text-warning">15+</h3>
+                            <span class="small opacity-75">Yıllık Tecrübe</span>
+                        </div>
+                        <div class="col-auto me-4">
+                            <h3 class="fw-bold mb-0 text-warning">500+</h3>
+                            <span class="small opacity-75">Tamamlanan Proje</span>
+                        </div>
+                        <div class="col-auto">
+                            <h3 class="fw-bold mb-0 text-warning">%100</h3>
+                            <span class="small opacity-75">Müşteri Memnuniyeti</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5" style="background-color: #f8fafc;">
+        <div class="container py-lg-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="text-primary fw-bold ls-2 small text-uppercase">Hizmetlerimiz</span>
+                <h2 class="display-5 fw-black text-dark mt-2">Neler Yapıyoruz?</h2>
+                <p class="text-muted mx-auto" style="max-width: 500px;">Sizin için en kaliteli malzemeleri ve en iyi
+                    işçiliği bir araya getiriyoruz.</p>
+            </div>
+
+            <div class="row g-4">
+                <% if (services && services.length> 0) { %>
+                    <% services.forEach((service, index)=> { %>
+                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="<%= index * 100 %>">
+                            <div class="service-card p-4 p-lg-5">
+                                <div class="icon-wrapper">
+                                    <i class="fas fa-tools"></i>
+                                </div>
+                                <h3 class="h4 fw-bold text-dark mb-3">
+                                    <%= service.title %>
+                                </h3>
+                                <p class="text-muted mb-4 line-clamp-3">
+                                    <%= service.description %>
+                                </p>
+                                <a href="https://wa.me/905359652425?text=<%= service.title %> hakkında bilgi almak istiyorum."
+                                    class="text-primary fw-bold text-decoration-none d-inline-flex align-items-center hover-lift">
+                                    Teklif Al <i class="fas fa-arrow-right ms-2 small"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <% }); %>
+                            <% } else { %>
+                                <div class="col-12 text-center text-muted">Hizmetler yükleniyor...</div>
+                                <% } %>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-white overflow-hidden">
+        <div class="container py-lg-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                    <div class="position-relative pe-lg-5">
+                        <img src="/images/about.png" class="img-fluid rounded-4 shadow-lg w-100"
+                            style="object-fit: cover; height: 500px;" alt="Hakkımızda">
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <span class="text-primary fw-bold ls-2 small text-uppercase">BİZİ TANIYIN</span>
+                    <h2 class="display-5 fw-black text-dark mb-4 mt-2">Kalite ve Güvenin <br>Doğru Adresi</h2>
+                    <p class="text-secondary lead mb-4">
+                        İsmet Akkuş Çatı Sistemleri olarak, sadece bir çatı yapmıyor, ailenizi ve işinizi koruyan
+                        güvenli bir gelecek inşa ediyoruz.
+                    </p>
+                    <div class="row g-4 mt-2">
+                        <div class="col-sm-6">
+                            <div class="d-flex">
+                                <span
+                                    class="bg-primary bg-opacity-10 text-primary rounded-circle p-3 d-flex align-items-center justify-content-center"
+                                    style="width: 50px; height: 50px;">
+                                    <i class="fas fa-check"></i>
+                                </span>
+                                <div class="ms-3">
+                                    <h5 class="fw-bold text-dark mb-1">Uzman Kadro</h5>
+                                    <p class="small text-muted">Alanında sertifikalı ve deneyimli ekip.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex">
+                                <span
+                                    class="bg-primary bg-opacity-10 text-primary rounded-circle p-3 d-flex align-items-center justify-content-center"
+                                    style="width: 50px; height: 50px;">
+                                    <i class="fas fa-clock"></i>
+                                </span>
+                                <div class="ms-3">
+                                    <h5 class="fw-bold text-dark mb-1">Zamanında Teslim</h5>
+                                    <p class="small text-muted">Söz verdiğimiz tarihte iş teslimi.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-5 bg-darker text-white">
+        <div class="container py-lg-5">
+            <div class="d-md-flex justify-content-between align-items-end mb-5" data-aos="fade-up">
+                <div>
+                    <h2 class="display-5 fw-black mt-2">Son Projelerimiz</h2>
+                </div>
+                <!-- Swiper Navigation Buttons -->
+                <div class="d-none d-md-flex gap-2">
+                    <button class="btn btn-outline-light rounded-circle swiper-prev"
+                        style="width: 50px; height: 50px;"><i class="fas fa-chevron-left"></i></button>
+                    <button class="btn btn-outline-light rounded-circle swiper-next"
+                        style="width: 50px; height: 50px;"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="swiper projectSwiper" data-aos="fade-up" data-aos-delay="200">
+                <div class="swiper-wrapper">
+                    <% if (projects && projects.length> 0) { %>
+                        <% projects.forEach((project, index)=> { %>
+                            <div class="swiper-slide">
+                                <a href="<%= project.image_url %>" class="glightbox" data-title="<%= project.title %>"
+                                    data-description="İsmet Akkuş Kalitesiyle Tamamlanan Proje">
+                                    <div class="project-item h-100 bg-dark shadow-lg">
+                                        <img src="<%= project.image_url %>" alt="<%= project.title %>">
+                                        <div class="project-overlay">
+                                            <h5 class="fw-bold text-white mb-0">
+                                                <%= project.title %>
+                                            </h5>
+                                            <span
+                                                class="text-warning small text-uppercase fw-bold ls-1 mt-1">Görüntüle</span>
+                                        </div>
+                                        <div class="zoom-icon">
+                                            <i class="fas fa-search-plus"></i>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <% }); %>
+                                <% } else { %>
+                                    <!-- Empty Slide -->
+                                    <div class="col-12 text-center text-white-50 py-5">
+                                        <i class="fas fa-images fa-3x mb-3 opacity-50"></i>
+                                        <p>Henüz proje görseli eklenmedi.</p>
+                                    </div>
+                                    <% } %>
+                </div>
+                <div class="swiper-pagination mt-5 position-relative"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section py-5">
+        <div class="container py-lg-5">
+            <div class="row justify-content-center g-5">
+
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="contact-info-card p-5 h-100 shadow-lg text-center">
+                        <h2 class="display-6 fw-bold text-white mb-4">Bizimle <br /><span class="text-warning">İletişime
+                                Geçin</span></h2>
+                        <p class="text-white-50 mb-5 mx-auto" style="max-width: 600px;">Çatınızla ilgili her türlü sorun
+                            için uzman ekibimiz bir telefon uzağınızda. Ücretsiz keşif için hemen bize ulaşın.</p>
+
+                        <div class="row g-4 justify-content-center text-start">
+                            <div class="col-md-6">
+                                <div
+                                    class="info-item d-flex align-items-center mb-4 justify-content-center justify-content-md-start">
+                                    <div class="icon-box me-3 flex-shrink-0"><i data-lucide="phone"></i></div>
+                                    <div>
+                                        <small class="text-white-50 d-block">Bizi Arayın</small>
+                                        <a href="tel:+905359652425"
+                                            class="text-white text-decoration-none fw-bold hover-text-warning transition">+90
+                                            535 965 24 25</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div
+                                    class="info-item d-flex align-items-center mb-4 justify-content-center justify-content-md-start">
+                                    <div class="icon-box me-3 flex-shrink-0"><i data-lucide="phone-call"></i></div>
+                                    <div>
+                                        <small class="text-white-50 d-block">Yedek Hat</small>
+                                        <a href="tel:+905372990455"
+                                            class="text-white text-decoration-none fw-bold hover-text-warning transition">+90
+                                            537 299 04 55</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div
+                                    class="info-item d-flex align-items-center mb-4 justify-content-center justify-content-md-start">
+                                    <div class="icon-box me-3 flex-shrink-0"><i data-lucide="mail"></i></div>
+                                    <div>
+                                        <small class="text-white-50 d-block">E-Posta</small>
+                                        <a href="mailto:efecanakkus59@gmail.com" target="_blank"
+                                            class="text-white text-decoration-none fw-bold hover-text-warning transition">efecanakkus59@gmail.com</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div
+                                    class="info-item d-flex align-items-center justify-content-center justify-content-md-start">
+                                    <div class="icon-box me-3 flex-shrink-0"><i data-lucide="map-pin"></i></div>
+                                    <div>
+                                        <small class="text-white-50 d-block">Konum</small>
+                                        <strong class="text-white">İstanbul, Türkiye</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-top border-white border-opacity-10">
+                            <div class="d-flex gap-3 justify-content-center">
+                                <a href="https://www.instagram.com/efcnakks_?igsh=MXBkemthaW9iaGZ6Nw==" target="_blank"
+                                    class="text-white opacity-75 hover-opacity-100 transition"><i
+                                        data-lucide="instagram"></i></a>
+                                <a href="https://wa.me/905359652425" target="_blank"
+                                    class="text-white opacity-75 hover-opacity-100 transition"><i
+                                        data-lucide="message-circle"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker pt-5 pb-3 text-white border-top border-white border-opacity-10">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5">
+                <div class="col-md-6">
+                    <h4 class="fw-black text-white mb-3">İSMET AKKUŞ</h4>
+                    <p class="text-white-50">Çatı ve izolasyon işlerinizde güvenilir çözüm ortağınız.</p>
+                </div>
+            </div>
+            <div class="border-top border-white border-opacity-10 pt-4 text-center">
+                <p class="small text-white-50 mb-0">&copy; 2026 İsmet Akkuş Çatı Sistemleri. Tüm Hakları Saklıdır.</p>
+                <p class="small text-white-50 mt-1">
+                    Designed & Developed by <a href="https://www.linkedin.com/in/ozturkridvan/" target="_blank"
+                        class="text-warning text-decoration-none fw-bold hover-text-white transition">Rıdvan Öztürk</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- AOS Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- GLightbox Library -->
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Init AOS
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 800,
+            easing: 'ease-out-cubic',
+        });
+
+        // Init GLightbox
+        const lightbox = GLightbox({
+            touchNavigation: true,
+            loop: true,
+            zoomable: true,
+            openEffect: 'zoom',
+            closeEffect: 'zoom',
+            skin: 'clean',
+            descPosition: 'bottom'
+        });
+
+        // Init Swiper
+        const swiper = new Swiper(".projectSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-next",
+                prevEl: ".swiper-prev",
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                },
+                1200: {
+                    slidesPerView: 4,
+                },
+            },
+        });
+    </script>
+</body>
+
+</html>
