@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönetim Paneli | İsmet Akkuş</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        .navbar {
+            background-color: #1f2937 !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .card-header {
+            background-color: #fff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1.25rem 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+        }
+
+        .project-thumbnail {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .form-control:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-primary {
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="fas fa-hammer me-2 text-warning"></i>Yönetim Paneli</a>
+            <div class="d-flex align-items-center">
+                <span class="text-light me-3 d-none d-md-block"><small class="opacity-75">Hoşgeldiniz,</small>
+                    Admin</span>
+                <a href="/admin/logout" class="btn btn-danger btn-sm rounded-pill px-3">
+                    <i class="fas fa-sign-out-alt me-1"></i> Çıkış
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+
+        <!-- Stats Row -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="card bg-gradient-primary text-white h-100">
+                    <div class="card-body d-flex align-items-center">
+                        <div class="bg-white bg-opacity-25 p-3 rounded-circle me-3">
+                            <i class="fas fa-project-diagram fa-2x"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-white-50 mb-1">Toplam Proje</h6>
+                            <h2 class="mb-0 fw-bold">
+                                <%= projects.length %>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Placeholder for other stats -->
+        </div>
+
+        <div class="row g-4">
+            <!-- Add New Project -->
+            <div class="col-lg-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <span class="text-primary"><i class="fas fa-plus-circle me-2"></i>Yeni Proje Ekle</span>
+                    </div>
+                    <div class="card-body">
+                        <form id="addProjectForm" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small text-muted">Proje Başlığı</label>
+                                <input type="text" name="title" class="form-control"
+                                    placeholder="Örn: Villa Çatı Tadilatı" required />
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold small text-muted">Proje Görseli</label>
+                                <input type="file" name="image" class="form-control" accept="image/*" required />
+                                <div class="form-text small">Önerilen boyut: 800x600px (JPG, PNG)</div>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary py-2 fw-bold">
+                                    <i class="fas fa-cloud-upload-alt me-2"></i> Yayınla
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Existing Projects List -->
+            <div class="col-lg-8">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <span class="text-dark"><i class="fas fa-list-ul me-2"></i>Yayındaki Projeler</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th scope="col" class="ps-4">Görsel</th>
+                                        <th scope="col">Proje Bilgisi</th>
+                                        <th scope="col" class="text-end pe-4">İşlem</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% if (projects && projects.length> 0) { %>
+                                        <% projects.forEach(project=> { %>
+                                            <tr>
+                                                <td class="ps-4">
+                                                    <img src="<%= project.image_url %>"
+                                                        class="project-thumbnail shadow-sm" alt="Proje">
+                                                </td>
+                                                <td>
+                                                    <div class="fw-bold text-dark">
+                                                        <%= project.title %>
+                                                    </div>
+                                                    <small class="text-muted"><i class="far fa-calendar-alt me-1"></i>
+                                                        <%= new Date(project.created_at).toLocaleDateString('tr-TR') %>
+                                                    </small>
+                                                </td>
+                                                <td class="text-end pe-4">
+                                                    <button type="button"
+                                                        class="btn btn-outline-danger btn-sm border-0 delete-project-btn"
+                                                        data-id="<%= project.id %>" title="Sil">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <% }); %>
+                                                <% } else { %>
+                                                    <tr>
+                                                        <td colspan="3" class="text-center py-5 text-muted">
+                                                            <i class="fas fa-inbox fa-3x mb-3 opacity-25"></i>
+                                                            <p class="mb-0">Henüz hiç proje eklenmemiş.</p>
+                                                        </td>
+                                                    </tr>
+                                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Logic for AJAX Ops -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Add Project
+        document.getElementById('addProjectForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const btn = this.querySelector('button[type="submit"]');
+
+            // Inject Secret Token for API (Since we are in browser session, middleware should also check session, 
+            // but our API usually expects token or session. Let's rely on session auth which we set on login.)
+            // Note: The adminRoutes.js middleware checks session OR token. Since we logged in, session is valid.
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Yükleniyor...';
+
+            try {
+                const response = await fetch('/api/admin/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Başarılı!',
+                        text: 'Proje başarıyla eklendi.',
+                        showConfirmButton: false,
+                        timer: 1500
+                    }).then(() => window.location.reload());
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (err) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Hata',
+                    text: err.message || 'Bir sorun oluştu.'
+                });
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-cloud-upload-alt me-2"></i> Yayınla';
+            }
+        });
+
+        // Delete Project (Event Delegation)
+        document.addEventListener('click', async function (e) {
+            const btn = e.target.closest('.delete-project-btn');
+            if (!btn) return;
+
+            const id = btn.getAttribute('data-id');
+
+            const result = await Swal.fire({
+                title: 'Emin misiniz?',
+                text: "Bu proje kalıcı olarak silinecektir!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Evet, Sil',
+                cancelButtonText: 'İptal'
+            });
+
+            if (result.isConfirmed) {
+                try {
+                    const response = await fetch(`/api/admin/projects/${id}`, {
+                        method: 'DELETE'
+                    });
+                    const data = await response.json();
+
+                    if (data.success) {
+                        Swal.fire(
+                            'Silindi!',
+                            'Proje başarıyla silindi.',
+                            'success'
+                        ).then(() => window.location.reload());
+                    } else {
+                        throw new Error(data.message);
+                    }
+                } catch (err) {
+                    Swal.fire(
+                        'Hata!',
+                        'Silme işlemi başarısız oldu.',
+                        'error'
+                    );
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

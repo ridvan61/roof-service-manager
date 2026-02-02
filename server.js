@@ -25,7 +25,7 @@ if (process.env.NODE_ENV === 'production') {
 
 // Session
 app.use(session({
-    secret: process.env.SESSION_SECRET || 'gizli_anahtar_ismet_roofing',
+    secret: process.env.SESSION_SECRET || 'your_secret_key_here',
     resave: false,
     saveUninitialized: false,
     cookie: { maxAge: 3600000, secure: false, httpOnly: true }

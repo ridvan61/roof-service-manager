@@ -1,5 +1,6 @@
 const db = require('../db');
 
+// Render Home Page
 exports.getHomePage = async (req, res) => {
     try {
         const [services] = await db.query('SELECT * FROM services');
@@ -8,10 +9,10 @@ exports.getHomePage = async (req, res) => {
         res.render('index', {
             services,
             projects,
-            title: 'İsmet Akkuş - Çatı & İzolasyon Sistemleri'
+            title: 'İsmet Akkuş - Roofing & Insulation Systems'
         });
     } catch (err) {
         console.error('Home Page Error:', err);
-        res.status(500).send('Sunucu Hatası');
+        res.status(500).send('Server Error');
     }
 };

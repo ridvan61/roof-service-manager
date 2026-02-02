@@ -12,38 +12,49 @@ exports.postLogin = (req, res) => {
                 console.error(err);
                 return res.status(500).json({ success: false, message: 'Session Error' });
             }
-            res.json({ success: true, message: 'Giriş Başarılı' });
+            res.json({ success: true, message: 'Login Successful' });
         });
     } else {
-        res.status(401).json({ success: false, message: 'Geçersiz Kullanıcı Adı veya Şifre' });
+        res.status(401).json({ success: false, message: 'Invalid Username or Password' });
     }
 };
 
-// Upload API (Masaüstü Uygulaması İçin Token Destekli)
+// Dashboard Render
+exports.getDashboard = async (req, res) => {
+    try {
+        const [projects] = await db.query('SELECT * FROM projects ORDER BY created_at DESC');
+        res.render('dashboard', { projects });
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Database Error');
+    }
+};
+
+// Upload API (Token-based for Desktop App)
 exports.postUpload = async (req, res) => {
     try {
-        // Masaüstü uygulamasından gelen token kontrolü
+        // Token check from Desktop App
         const clientToken = req.headers['x-admin-token'];
 
-        // Eğer session yoksa VE doğru token gelmemişse engelle
-        if (!req.session.isLoggedIn && clientToken !== 'ismet_akkus_roofing_2026_special') {
-            return res.status(401).json({ success: false, message: 'Hata: Yetkisiz Erişim (Unauthorized)' });
+        // Block if no session AND invalid token
+        if (!req.session.isLoggedIn && clientToken !== process.env.ADMIN_UPLOAD_TOKEN) {
+            return res.status(401).json({ success: false, message: 'Error: Unauthorized Access' });
         }
 
         if (!req.file) {
-            return res.status(400).json({ success: false, message: 'Dosya yüklenemedi.' });
+            return res.status(400).json({ success: false, message: 'File upload failed.' });
         }
 
         const { title } = req.body;
         const imageUrl = '/uploads/' + req.file.filename;
 
-        // Aiven MySQL bağlantısı üzerinden kayıt
-        await db.query('INSERT INTO projects (title, image_url) VALUES (?, ?)', [title || 'Yeni Proje', imageUrl]);
+        // Save to database
+        await db.query('INSERT INTO projects (title, image_url) VALUES (?, ?)', [title || 'New Project', imageUrl]);
 
-        res.json({ success: true, message: 'Dosya başarıyla yüklendi', imageUrl });
+        res.json({ success: true, message: 'File uploaded successfully', imageUrl });
     } catch (err) {
         console.error('Upload Error:', err);
-        res.status(500).json({ success: false, message: 'Veritabanı Hatası' });
+        res.status(500).json({ success: false, message: 'Database Error' });
     }
 };
 
@@ -56,7 +67,7 @@ exports.getProjects = async (req, res) => {
         res.json({ success: true, projects });
     } catch (err) {
         console.error(err);
-        res.status(500).json({ success: false, message: 'Veri çekme hatası' });
+        res.status(500).json({ success: false, message: 'Data fetch error' });
     }
 };
 
@@ -65,10 +76,10 @@ exports.deleteProject = async (req, res) => {
     try {
         const { id } = req.params;
         await db.query('DELETE FROM projects WHERE id = ?', [id]);
-        res.json({ success: true, message: 'Proje silindi' });
+        res.json({ success: true, message: 'Project deleted' });
     } catch (err) {
         console.error(err);
-        res.status(500).json({ success: false, message: 'Silme İşlemi Başarısız' });
+        res.status(500).json({ success: false, message: 'Deletion Failed' });
     }
 };
 
@@ -80,7 +91,7 @@ exports.getServices = async (req, res) => {
         res.json({ success: true, services });
     } catch (err) {
         console.error(err);
-        res.status(500).json({ success: false, message: 'Veri çekme hatası' });
+        res.status(500).json({ success: false, message: 'Data fetch error' });
     }
 };
 
@@ -92,19 +103,19 @@ exports.postService = async (req, res) => {
         }
 
         if (!req.file) {
-            return res.status(400).json({ success: false, message: 'Resim dosyası zorunludur.' });
+            return res.status(400).json({ success: false, message: 'Image file is required.' });
         }
 
         const { title, description } = req.body;
         const imageUrl = '/uploads/' + req.file.filename;
 
         await db.query('INSERT INTO services (title, description, image_url) VALUES (?, ?, ?)',
-            [title || 'Yeni Hizmet', description || '', imageUrl]);
+            [title || 'New Service', description || '', imageUrl]);
 
-        res.json({ success: true, message: 'Hizmet eklendi', imageUrl });
+        res.json({ success: true, message: 'Service added', imageUrl });
     } catch (err) {
         console.error(err);
-        res.status(500).json({ success: false, message: 'Veritabanı Hatası' });
+        res.status(500).json({ success: false, message: 'Database Error' });
     }
 };
 
@@ -112,9 +123,9 @@ exports.deleteService = async (req, res) => {
     try {
         const { id } = req.params;
         await db.query('DELETE FROM services WHERE id = ?', [id]);
-        res.json({ success: true, message: 'Hizmet silindi' });
+        res.json({ success: true, message: 'Service deleted' });
     } catch (err) {
         console.error(err);
-        res.status(500).json({ success: false, message: 'Silme Başarısız' });
+        res.status(500).json({ success: false, message: 'Deletion Failed' });
     }
 };

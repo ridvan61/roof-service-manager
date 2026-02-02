@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönetici Girişi | İsmet Akkuş</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body {
+            background-color: #f8fafc;
+        }
+
+        .login-card {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-control {
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+            border-color: #3b82f6;
+        }
+
+        .btn-primary {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="d-flex align-items-center min-vh-100 py-5">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="text-center mb-4">
+                    <div class="icon-box p-3 rounded-circle bg-primary bg-opacity-10 d-inline-flex align-items-center justify-content-center text-primary mb-3"
+                        style="width: 70px; height: 70px;">
+                        <i class="fas fa-user-shield fa-2x"></i>
+                    </div>
+                    <h2 class="fw-bold text-dark">Yönetici Paneli</h2>
+                    <p class="text-muted">Lütfen devam etmek için giriş yapın.</p>
+                </div>
+
+                <div class="card login-card bg-white">
+                    <div class="card-body p-4 p-md-5">
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-bold text-uppercase">Kullanıcı Adı</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i
+                                            class="fas fa-user text-muted"></i></span>
+                                    <input type="text" name="username" class="form-control border-start-0 ps-0"
+                                        placeholder="Kullanıcı adınızı girin" required>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label text-muted small fw-bold text-uppercase">Şifre</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i
+                                            class="fas fa-lock text-muted"></i></span>
+                                    <input type="password" name="password" class="form-control border-start-0 ps-0"
+                                        placeholder="Şifrenizi girin" required>
+                                </div>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary shadow-sm hover-lift">
+                                    Giriş Yap <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="/" class="text-decoration-none text-muted small hover-text-primary transition">
+                        <i class="fas fa-long-arrow-alt-left me-1"></i> Siteye Geri Dön
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const formData = Object.fromEntries(new FormData(this));
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+            try {
+                const response = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    btn.innerHTML = '<i class="fas fa-check"></i> Başarılı!';
+                    btn.classList.replace('btn-primary', 'btn-success');
+                    setTimeout(() => {
+                        window.location.href = '/admin/dashboard';
+                    }, 1000);
+                } else {
+                    btn.innerHTML = 'Hata';
+                    btn.classList.replace('btn-primary', 'btn-danger');
+                    setTimeout(() => {
+                        alert(data.message || 'Giriş Başarısız');
+                        btn.disabled = false;
+                        btn.innerHTML = originalText;
+                        btn.classList.replace('btn-danger', 'btn-primary');
+                    }, 500);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Bir hata oluştu.');
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        });
+    </script>
+</body>
+
+</html>
